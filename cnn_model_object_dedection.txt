@@ -1,0 +1,32 @@
+import tensorflow as tf
+from tensorflow.keras import layers, models
+
+# Input image size
+IMG_SIZE = 128
+CHANNELS = 3
+
+# Model definition
+def build_object_detector():
+    model = models.Sequential([
+        layers.Conv2D(32, (3,3), activation='relu', input_shape=(IMG_SIZE, IMG_SIZE, CHANNELS)),
+        layers.MaxPooling2D(2,2),
+
+        layers.Conv2D(64, (3,3), activation='relu'),
+        layers.MaxPooling2D(2,2),
+
+        layers.Conv2D(128, (3,3), activation='relu'),
+        layers.MaxPooling2D(2,2),
+
+        layers.Flatten(),
+        layers.Dense(128, activation='relu'),
+
+        # Output: 4 for bounding box (x, y, w, h), 1 for class probability
+        layers.Dense(5, activation='sigmoid')
+    ])
+    return model
+
+# Build model
+model = build_object_detector()
+model.compile(optimizer='adam', loss='mse')
+
+model.summary()
